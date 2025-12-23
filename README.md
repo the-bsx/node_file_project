@@ -1,42 +1,64 @@
-Node File Handler
+🗂️ Node File Handler (Command-Based File Manager)
 
-A simple Node.js application that performs file operations by reading commands from a text file.
+A simple Node.js file automation project that lets you manage files by writing plain English commands inside a text file.
 
-Description
+The app continuously watches command.txt and executes file operations whenever the file is updated.
 
-This project watches a file named command.txt.
-Whenever you write a command in that file and save it, Node.js automatically executes the command.
+✨ Key Features
 
-You can create, delete, rename files, and add content to files using simple English commands.
+✅ Create files
+❌ Delete files
+✏️ Rename files
+➕ Append content to files
+👀 Real-time file watching using fs.watch()
+🛡️ Safe error handling (file not found, duplicates, invalid commands)
 
-Features
+🛠️ Tech Stack
 
-Create files
+Node.js
 
-Delete files
+Built-in modules:
 
-Rename files
+fs (File System)
 
-Add content to files
+path
 
-Automatically watches command.txt for changes
+🚫 No external libraries required
 
-Requirements
+📂 Project Structure
+project-folder/
+│
+├── index.js        # Main Node.js program
+├── command.txt     # Write commands here
+└── README.md
 
-Node.js installed on your system
+⚙️ How It Works
 
-How to Run
+The app checks if command.txt exists
+→ If not, it creates it automatically
 
-Open terminal in the project folder
+Node.js watches the file continuously
 
-Run the following command:
+When you:
 
+Write a command
+
+Save the file
+
+➡️ The command is read, parsed, and executed instantly
+
+▶️ How to Run the Project
+Step 1: Open terminal in project folder
+Step 2: Run the app
 node index.js
 
 
-The program will start and create command.txt if it does not exist.
+You should see:
 
-How to Use
+🚀 Node File Handler is running...
+📝 Watching command.txt for changes
+
+🧾 How to Use
 
 Open command.txt
 
@@ -44,37 +66,41 @@ Write one command
 
 Save the file
 
-The command will execute automatically
+Watch the terminal for output
 
-Available Commands
-Create a file
+🧠 Supported Commands
+📄 Create a File
 create a file test.txt
 
-Delete a file
+❌ Delete a File
 delete the file test.txt
 
-Rename a file
+✏️ Rename a File
 rename the file old.txt to new.txt
 
-Add content to a file
+➕ Add Content to a File
 add to the file notes.txt this content: Hello World
 
-Notes
 
-Commands are case-sensitive
+Content is appended, not overwritten
 
-Only one command at a time
+⚠️ Important Notes
 
-File paths can be relative or absolute
+⚡ Commands are case-sensitive
+⚡ Only one command at a time
+⚡ Same command won’t execute again unless changed
+⚡ File paths can be relative or absolute
 
-Same command will not run again unless changed
+🎯 Learning Goals
 
-Purpose of This Project
+This project helps you understand:
 
-This project is made for learning:
+Node.js file system (fs)
 
-Node.js fs module
+Real-time file watching
 
-File watching using fs.watch()
+Command parsing using strings
 
-String parsing
+Error handling with try...catch
+
+Automation logic used in CLI tools
